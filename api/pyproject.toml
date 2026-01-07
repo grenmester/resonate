@@ -1,7 +1,12 @@
 [project]
-name = "api"
+name = "resonate-api"
 version = "0.1.0"
-description = "Add your description here"
+description = "Resonate - Worship Setlist Management API"
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "fastapi[standard]>=0.128.0",
+]
+
+[tool.ruff]
+line-length = 120

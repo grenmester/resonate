@@ -1,0 +1,10 @@
+.DS_Store
+
+.vscode/
+.kiro/
+
+.env*
+
+node_modules/
+
+__pycache__/

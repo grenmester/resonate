@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from config import settings
 from database import async_engine, create_db_and_tables
 from routers import health
+from schemas import Message
 
 
 @asynccontextmanager
@@ -35,9 +36,9 @@ app.add_middleware(
 app.include_router(health.router)
 
 
-@app.get("/")
-async def root() -> dict:
-    return {"message": "Resonate API - Worship Setlist Management"}
+@app.get("/", response_model=Message)
+async def root() -> Message:
+    return Message(message="Resonate API - Worship Setlist Management")
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from config import settings
 from database import async_engine, create_db_and_tables
-from routers import health
+from routers import health, songs
 from schemas import Message
 
 
@@ -34,6 +34,7 @@ app.add_middleware(
 )
 
 app.include_router(health.router)
+app.include_router(songs.router)
 
 
 @app.get("/", response_model=Message)
